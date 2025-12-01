@@ -1,232 +1,242 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Rifa de Natal da Vó Zezé – 10 Cestas + Doação</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rifa de Natal da Vó Zezé</title>
 
-  <style>
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: Arial, sans-serif;
-      background: #120b10;
-      color: #fffbe9;
-    }
-    h1, h2, h3 {
-      text-align: center;
-      margin: 6px 0;
-    }
-    h1 { font-size: 24px; }
-    h2 { font-size: 18px; margin-top: 10px; }
-    h3 { font-size: 14px; color: #ffe6b3; }
+<style>
+  body{
+    margin:0;
+    padding:15px;
+    background:#120b10;
+    color:#ffeccc;
+    font-family:Arial, sans-serif;
+  }
+  h1,h2{
+    text-align:center;
+    margin:6px 0;
+  }
+  h1{font-size:24px;}
+  h2{font-size:18px;}
 
-    .container { max-width: 1000px; margin: 0 auto; }
+  .top-btn{
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:none;
+    border-radius:10px;
+    background:#25d366;
+    color:#083d1b;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    display:none;
+  }
 
-    .card {
-      background: #1b1110;
-      border-radius: 12px;
-      padding: 16px;
-      border: 1px solid rgba(255, 214, 130, 0.3);
-      box-shadow: 0 0 18px rgba(0,0,0,0.5);
-    }
+  .desc-box{
+    background:#1d1513;
+    border:1px solid rgba(255,214,130,0.3);
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:15px;
+    line-height:1.5;
+    font-size:14px;
+  }
 
-    .btn-whats-top {
-      display: none;
-      width: 100%;
-      padding: 12px;
-      margin: 14px 0;
-      border: none;
-      border-radius: 999px;
-      background: #25d366;
-      color: #06230f;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
-    }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(55px,1fr));
+    gap:6px;
+    max-height:60vh;
+    overflow-y:auto;
+    background:#1a1211;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid rgba(255,214,130,0.2);
+  }
 
-    .header-description {
-      background: #1d1513;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #ffeccc;
-      border: 1px solid rgba(255, 214, 130, 0.3);
-      margin-bottom: 18px;
-    }
+  .num-btn{
+    padding:6px;
+    font-size:12px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:#3a2722;
+    color:#ffe6c4;
+  }
+  .num-btn:hover{
+    background:#f8c16f;
+    color:#1a1211;
+  }
+  .num-btn.disabled{
+    background:#2d201d;
+    color:#6b5b57;
+    text-decoration:line-through;
+    cursor:not-allowed;
+  }
 
-    .info {
-      font-size: 13px;
-      background: #221412;
-      padding: 10px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
+  #msg{
+    margin-top:12px;
+    text-align:center;
+    min-height:20px;
+    font-size:14px;
+  }
 
-    .grid-wrapper {
-      margin-top: 10px;
-      background: #1b1110;
-      border-radius: 10px;
-      padding: 8px;
-      border: 1px solid rgba(255, 214, 130, 0.2);
-    }
+  #pixArea{
+    display:none;
+    background:#221412;
+    padding:10px;
+    margin-top:12px;
+    border-radius:10px;
+    font-size:13px;
+  }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-      gap: 6px;
-      max-height: 55vh;
-      overflow-y: auto;
-    }
+  textarea{
+    width:100%;
+    min-height:80px;
+    border-radius:10px;
+    border:1px solid #333;
+    background:#000;
+    color:#fff;
+    padding:8px;
+    font-size:12px;
+    box-sizing:border-box;
+  }
 
-    .grid::-webkit-scrollbar {
-      width: 6px;
-    }
-    .grid::-webkit-scrollbar-thumb {
-      background: rgba(255, 214, 130, 0.35);
-      border-radius: 999px;
-    }
+  .copy-btn{
+    margin-top:8px;
+    padding:8px;
+    width:100%;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    background:#ffd27f;
+    font-size:14px;
+    color:#4b2a00;
+    font-weight:bold;
+  }
 
-    .num-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 6px;
-      font-size: 11px;
-      cursor: pointer;
-      background: #3a2722;
-      color: #ffe6c4;
-      transition: 0.2s;
-    }
+  .whats-bottom{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#25d366;
+    color:#083d1b;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    display:none;
+  }
 
-    .num-btn:hover {
-      background: #f8c16f;
-      color: #1b1110;
-    }
-
-    .num-btn.disabled {
-      background: #2d201d;
-      color: #6b5b57;
-      text-decoration: line-through;
-      cursor: not-allowed;
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      text-align: center;
-      min-height: 20px;
-    }
-
-    .msg strong {
-      color: #ffd27f;
-    }
-  </style>
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <div class="card">
+<h1>Rifa de Natal da Vó Zezé 🎄🌿</h1>
 
-      <h1>Rifa de Natal da Vó Zezé 🎄🌿</h1>
+<!-- Botão superior -->
+<button id="btnWhatsTop" class="top-btn">
+  Enviar comprovante no WhatsApp da Vó
+</button>
 
-      <!-- Botão do WhatsApp no topo (fica visível no celular) -->
-      <button id="btnWhatsTop" class="btn-whats-top">
-        Enviar comprovante no WhatsApp da Vó
-      </button>
+<div class="desc-box">
+  Participe da rifa solidária da Vó Zezé!<br>
+  São <strong>10 cestas especiais</strong> de ervas, chás, incensos e mimos energéticos.<br>
+  Cada número custa <strong>R$ 10,00</strong>.<br>
+  Escolha seu número, faça o PIX e envie o comprovante para a Vó. ✨
+</div>
 
-      <h2>Ação Solidária – 10 Cestas + 20% Doação</h2>
+<h2>Escolha seu número da sorte ✨</h2>
 
-      <div class="header-description">
-        A Vó Zezé preparou uma rifa especial para celebrar o Natal com axé, luz e caridade.
-        Serão sorteadas <strong>10 cestas completas</strong>, com banhos de ervas, chás, incensos,
-        velas e mimos de final de ano.  
-        <br><br>
-        Cada número custa <strong>R$ 10,00</strong> e <strong>20% de toda arrecadação</strong> será
-        doada para uma instituição escolhida pelos seguidores.  
-        <br><br>
-        Escolha seu número, faça o pagamento pelo link oficial da InfinitePay e envie o comprovante
-        para o WhatsApp da Vó. Boa sorte e muito axé pro seu lar! ✨
-      </div>
+<div id="grid" class="grid"></div>
 
-      <div class="info">
-        <strong>Como participar:</strong><br>
-        1️⃣ Clique no número desejado.<br>
-        2️⃣ O sistema abre o pagamento oficial da InfinitePay (R$ 10,00).<br>
-        3️⃣ Envie o comprovante + número escolhido no WhatsApp da Vó.<br>
-        4️⃣ O número que você clicar ficará marcado como ocupado na sua tela.<br>
-      </div>
+<div id="msg"></div>
 
-      <h3>Escolha seu número da sorte ✨</h3>
+<!-- Área do PIX -->
+<div id="pixArea">
+  <strong>PIX (copia e cola):</strong><br><br>
+  <textarea id="pixCode" readonly></textarea>
 
-      <div class="grid-wrapper">
-        <div id="numbersGrid" class="grid"></div>
-      </div>
+  <button class="copy-btn" onclick="copiarPIX()">📋 Copiar PIX</button>
 
-      <div id="mensagem" class="msg"></div>
+  <!-- Botão Whats abaixo do PIX -->
+  <button id="btnWhatsBottom" class="whats-bottom">
+    Enviar comprovante no WhatsApp da Vó
+  </button>
+</div>
 
-    </div>
-  </div>
+<script>
+  var TOTAL = 5000;
+  var WHATS = "5548991248366";
 
-  <script>
-    // CONFIGURAÇÕES
-    var TOTAL_NUMEROS = 5000;
-    var WHATS_VO = "5548991248366"; // 48 99124-8366
-    var LINK_PAGAMENTO = "https://invoice.infinitepay.io/vozeze/6n4yu43KTB";
+  // PIX em uma linha só
+  var PIX = "00020101021226780014BR.GOV.BCB.PIX013609579f86-adaa-4260-a417-bf5bfaaf343d02116Pagamento vozeze520400005303986540510.005802BR5925ALEXANDRE BERMAN DOS PASS6010PORTO BELO62290525QRCC4cwhzisEv1T9PeOCy0T2G6304676E";
 
-    var grid = document.getElementById("numbersGrid");
-    var msg = document.getElementById("mensagem");
-    var btnWhatsTop = document.getElementById("btnWhatsTop");
-    var ultimoNumero = null;
+  var grid = document.getElementById("grid");
+  var msg = document.getElementById("msg");
+  var pixArea = document.getElementById("pixArea");
+  var pixCode = document.getElementById("pixCode");
+  var btnWhatsTop = document.getElementById("btnWhatsTop");
+  var btnWhatsBottom = document.getElementById("btnWhatsBottom");
 
-    function formatNumero(n) {
-      var s = String(n);
-      while (s.length < 4) { s = "0" + s; }
-      return s;
-    }
+  function formatNumero(n){
+    var s = "0000" + n;
+    return s.slice(-4);
+  }
 
-    // Gera todos os botões de número
-    for (var i = 1; i <= TOTAL_NUMEROS; i++) {
-      var num = formatNumero(i);
-      var btn = document.createElement("button");
-      btn.textContent = num;
-      btn.className = "num-btn";
+  // Gera os 5000 números
+  for (var i = 1; i <= TOTAL; i++) {
+    var num = formatNumero(i);
+    var btn = document.createElement("button");
+    btn.textContent = num;
+    btn.className = "num-btn";
+    btn.setAttribute("data-num", num);
 
-      btn.onclick = (function(n, b){
-        return function() {
-          selecionarNumero(n, b);
-        };
-      })(num, btn);
+    btn.onclick = function(){
+      var numero = this.getAttribute("data-num");
+      selecionarNumero(numero, this);
+    };
 
-      grid.appendChild(btn);
-    }
+    grid.appendChild(btn);
+  }
 
-    function selecionarNumero(numero, botao) {
-      ultimoNumero = numero;
+  function selecionarNumero(numero, botao){
+    msg.innerHTML = "Você escolheu o número <strong>" + numero + "</strong>. Faça o PIX e envie o comprovante.";
 
-      // Mensagem na tela
-      msg.innerHTML = "Você escolheu o número <strong>" + numero + "</strong>. " +
-                      "Finalize o pagamento e envie o comprovante para a Vó no WhatsApp.";
+    botao.classList.add("disabled");
+    botao.disabled = true;
 
-      // Marca o botão como ocupado (apenas visualmente)
-      botao.classList.add("disabled");
-      botao.disabled = true;
+    pixArea.style.display = "block";
+    pixCode.value = PIX;
 
-      // Abre a página de pagamento da InfinitePay
-      window.open(LINK_PAGAMENTO, "_blank");
+    btnWhatsTop.style.display = "block";
+    btnWhatsBottom.style.display = "block";
 
-      // Exibe botão do WhatsApp no topo
-      btnWhatsTop.style.display = "block";
-      btnWhatsTop.onclick = function() {
-        var texto = "Escolhi o número " + numero +
-                    " na rifa de Natal da Vó Zezé. Estou enviando o comprovante do pagamento agora.";
-        var url = "https://wa.me/" + WHATS_VO + "?text=" + encodeURIComponent(texto);
-        window.open(url, "_blank");
-      };
-    }
-  </script>
+    var textoWhats = 
+      "Escolhi o número " + numero +
+      " na rifa da Vó Zezé. Estou enviando o comprovante do PIX agora.";
+
+    btnWhatsTop.onclick = function(){
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(textoWhats), "_blank");
+    };
+    btnWhatsBottom.onclick = function(){
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(textoWhats), "_blank");
+    };
+
+    // rolar até o PIX
+    pixArea.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function copiarPIX(){
+    navigator.clipboard.writeText(PIX)
+      .then(()=>alert("PIX copiado!"))
+      .catch(()=>alert("Copie manualmente."));
+  }
+</script>
 
 </body>
 </html>
